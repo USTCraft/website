@@ -42,11 +42,14 @@ const iconNames: Record<string, string> = {
         非官方 Minecraft 组织。未经 Mojang 或 Microsoft 认可，亦与其无关联。
       </span>
       <!-- ICP备案 — 取消注释并填入备案号即可启用 -->
-      <!--
       <span id="declaration">
-        <a href="https://beian.miit.gov.cn" target="_blank" rel="noopener">皖ICP备2025XXXXXX号</a>
+        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">
+          苏ICP备2025196817号-2
+        </a>&nbsp;
+        <a href="https://beian.mps.gov.cn/#/query/webSearch?code=32130202081408" target="_blank" rel="noopener">
+          苏公网安备32130202081408号
+        </a>
       </span>
-      -->
     </div>
 
     <div class="footer-links">
