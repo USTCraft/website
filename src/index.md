@@ -16,9 +16,9 @@ hasHero: true
 ## 最新新闻
 
 <script setup>
-import { buildNewsCards } from '../.vitepress/theme/utils/news-utils'
+import { data as collections } from '../.vitepress/collections.data'
 
-const latestNews = buildNewsCards().slice(0, 2)
+const latestNews = collections.news.slice(0, 2)
 </script>
 
 <NewsCard

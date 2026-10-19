@@ -2,6 +2,8 @@
 
 本网站为 USTCraft 像素艺术小组（中国科学技术大学集成电路学院学生像素艺术研究小组）的门户网站。
 
+当前跟随 Pixel Eco **1.5.0** 稳定版（上游 `main`），官网内容与云服务器部署由 `website` 分支维护。
+
 **对于模板的了解与贡献，请移步 [Pixel Eco](https://github.com/Lylighte/pixel-eco) 仓库。**
 
 ## 技术栈
@@ -205,7 +207,7 @@ website/
 
 连接信息从本机环境变量、被忽略的本机 `.env` 和本机 OpenSSH 配置读取。**不得向仓库提交 SSH 配置、私钥、口令或包含实际连接信息的部署文件。** 私钥有口令时，可先在本机用 `ssh-add` 解锁，也可由 OpenSSH 在终端交互询问；脚本不收集口令。
 
-部署脚本自动读取项目根目录的 `.env`（需要 Node.js 20.12+，建议使用 22 或 24）。`.env` 及 `.env.*` 已被 Git 忽略。可在本机 `.env` 中设置以下值，然后直接运行 `npm run deploy`：
+部署脚本自动读取项目根目录的 `.env`（需要 Node.js 22+，也可使用 24）。`.env` 及 `.env.*` 已被 Git 忽略。可在本机 `.env` 中设置以下值，然后直接运行 `npm run deploy`：
 
 ```dotenv
 DEPLOY_HOST=<本机 SSH 别名>
@@ -227,7 +229,9 @@ npm run deploy -- --dry-run
 npm run deploy
 ```
 
-`SITE_URL` 必须使用实际访问地址，路径与 `BASE_PATH` 一致并带尾部斜杠。子目录部署时，两者分别形如 `https://example.com/website/` 和 `/website/`。不设置 `SITE_URL` 的本地构建不生成 canonical、sitemap 或 RSS，避免指向旧 Pages 域名。
+公开地址统一由 `SITE_URL` 决定，资源路径、canonical、sitemap 和 RSS 会跟随该地址。上游 1.5.0 会自动规范尾部斜杠并从网址推导子路径；`BASE_PATH` 作为兼容覆盖项，设置时必须与网址路径一致。不再支持 `BASE_PATH=./`。官网上传脚本仍要求配置带尾部斜杠的地址，子目录部署时分别形如 `SITE_URL=https://example.com/website/`、`BASE_PATH=/website/`。不设置 `SITE_URL` 的本地构建不生成 canonical、sitemap 或 RSS。
+
+1.5.0 生产构建会彻底排除 `draft: true` 页面及其 RSS、sitemap、搜索索引，开发时仍可查看草稿。新闻、文档和首页使用同一内容集合；首页保留最新两篇新闻。同步上游可运行 `npm test`、`npm run test:deploy`、`npm run test:dev` 和 `npm run test:build`，后者覆盖本地、根路径、自定义子路径与 Pages 形式的构建，不会发布网站。
 
 脚本先构建（包含 Pagefind），打包并通过 SCP 上传到专用目录下的 `releases/`，校验 `index.html` 后原子切换 `current` 符号链接。失败时保留原有 `current`；旧版本保留以便回滚，不自动清理。部署账户需要该目录的写权限。Web 服务的站点根目录应指向 `<部署目录>/current`；已有站点先另行配置专用目录，脚本拒绝覆盖普通文件或目录形式的 `current`。
 

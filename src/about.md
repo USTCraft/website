@@ -11,7 +11,7 @@ hasHero: true
   background="/background/general/2.jpg"
 />
 
-<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; padding: 3rem 0;">
+<div v-reveal style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; padding: 3rem 0;">
 
 <LinkCard :link="{ name: 'USTCraft 用户中心', url: 'https://auth.lylighte.cc', image: '/avatar/st.png', description: '由此畅玩我们的服务器' }" />
 
