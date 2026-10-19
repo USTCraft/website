@@ -6,9 +6,8 @@ import { fileURLToPath } from 'node:url'
 import process from 'node:process'
 import console from 'node:console'
 
-// Connection details stay in the caller's environment and local OpenSSH config.
+// Connection details stay in the ignored local .env, environment and OpenSSH config.
 const root = dirname(dirname(fileURLToPath(import.meta.url)))
-const { DEPLOY_HOST: host, DEPLOY_DIR: directory, SITE_URL: siteUrl } = process.env
 const dryRun = process.argv.includes('--dry-run')
 
 function run(command, args) {
@@ -22,6 +21,12 @@ function quote(value) {
 }
 
 try {
+  try {
+    process.loadEnvFile(join(root, '.env'))
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error
+  }
+  const { DEPLOY_HOST: host, DEPLOY_DIR: directory, SITE_URL: siteUrl } = process.env
   if (!host || !/^[a-zA-Z0-9][a-zA-Z0-9_.@-]*$/.test(host)) {
     throw new Error('Set DEPLOY_HOST to a local SSH alias or user@hostname.')
   }

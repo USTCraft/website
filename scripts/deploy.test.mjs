@@ -2,6 +2,9 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 import process from 'node:process'
+import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 
 function preview(overrides = {}) {
   return spawnSync(process.execPath, ['scripts/deploy.mjs', '--dry-run'], {
@@ -50,4 +53,40 @@ test('rejects missing, non-HTTP or credential-bearing public URLs', () => {
 
 test('rejects a site URL that differs from the built base path', () => {
   assert.equal(preview({ SITE_URL: 'https://example.com/club/' }).status, 1)
+})
+
+test('loads root .env from any working directory and preserves environment overrides', () => {
+  const temporary = mkdtempSync(join(tmpdir(), 'website-env-test-'))
+  try {
+    mkdirSync(join(temporary, 'scripts'))
+    const script = join(temporary, 'scripts', 'deploy.mjs')
+    copyFileSync(new URL('./deploy.mjs', import.meta.url), script)
+    writeFileSync(
+      join(temporary, '.env'),
+      [
+        'DEPLOY_HOST=fixture',
+        'DEPLOY_DIR=/srv/fixture',
+        'SITE_URL=https://example.com/',
+        'BASE_PATH=/',
+      ].join('\n'),
+    )
+    const env = { ...process.env }
+    for (const key of ['DEPLOY_HOST', 'DEPLOY_DIR', 'SITE_URL', 'BASE_PATH']) delete env[key]
+    const loaded = spawnSync(process.execPath, [script, '--dry-run'], {
+      cwd: tmpdir(),
+      encoding: 'utf8',
+      env,
+    })
+    assert.equal(loaded.status, 0, loaded.stderr)
+    assert.match(loaded.stdout, /fixture:\/srv\/fixture\/releases/)
+    const overridden = spawnSync(process.execPath, [script, '--dry-run'], {
+      cwd: tmpdir(),
+      encoding: 'utf8',
+      env: { ...env, DEPLOY_HOST: 'override' },
+    })
+    assert.equal(overridden.status, 0, overridden.stderr)
+    assert.match(overridden.stdout, /override:\/srv\/fixture\/releases/)
+  } finally {
+    rmSync(temporary, { recursive: true, force: true })
+  }
 })

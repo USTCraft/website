@@ -203,9 +203,20 @@ website/
 
 构建产物位于 `.vitepress/dist/`。仓库已移除 GitHub Pages 工作流，部署由本机执行。需要 Node.js、OpenSSH（`ssh`、`scp`）和 `tar`；服务器需支持 Linux `tar`、符号链接与 GNU `mv`。
 
-连接信息仅从本机环境变量和本机 OpenSSH 配置读取。**不得向仓库提交 SSH 配置、私钥、口令或包含实际连接信息的部署文件。** 私钥有口令时，可先在本机用 `ssh-add` 解锁，也可由 OpenSSH 在终端交互询问；脚本不收集口令。
+连接信息从本机环境变量、被忽略的本机 `.env` 和本机 OpenSSH 配置读取。**不得向仓库提交 SSH 配置、私钥、口令或包含实际连接信息的部署文件。** 私钥有口令时，可先在本机用 `ssh-add` 解锁，也可由 OpenSSH 在终端交互询问；脚本不收集口令。
 
-在 PowerShell 中为当前终端设置以下变量，值由维护者填写：
+部署脚本自动读取项目根目录的 `.env`（需要 Node.js 20.12+，建议使用 22 或 24）。`.env` 及 `.env.*` 已被 Git 忽略。可在本机 `.env` 中设置以下值，然后直接运行 `npm run deploy`：
+
+```dotenv
+DEPLOY_HOST=<本机 SSH 别名>
+DEPLOY_DIR=<服务器专用站点绝对目录>
+SITE_URL=https://example.com/
+BASE_PATH=/
+```
+
+本机 `.env` 只保存部署参数，SSH 私钥和口令仍由 OpenSSH / agent 管理。终端已有环境变量的优先级高于 `.env`；`.env` 不存在时继续支持纯环境变量部署。加载后的变量会传给构建进程，确保 SEO、RSS 与部署域名一致。
+
+也可以在 PowerShell 中为当前终端设置以下变量，值由维护者填写：
 
 ```powershell
 $env:DEPLOY_HOST = '<本机 SSH 别名>'
@@ -225,6 +236,14 @@ Caddy 部署本站时，在现有 Caddyfile 中合并以下站点配置；实际
 ```caddyfile
 portal.gpa.ac.cn {
     root * /var/www/portal.gpa.ac.cn/current
+    header /feed.rss {
+        Content-Type "application/rss+xml; charset=utf-8"
+        defer
+    }
+    header /sitemap.xml {
+        Content-Type "application/xml; charset=utf-8"
+        defer
+    }
     encode zstd gzip
     try_files {path} {path}.html {path}/
     file_server
