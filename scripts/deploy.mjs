@@ -1,7 +1,7 @@
 import { spawnSync } from 'node:child_process'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join, dirname } from 'node:path'
+import { join, dirname, relative, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import process from 'node:process'
 import console from 'node:console'
@@ -72,7 +72,9 @@ try {
     const temporary = mkdtempSync(join(tmpdir(), 'website-deploy-'))
     try {
       const archive = join(temporary, archiveName)
-      run('tar', ['-czf', archive, '-C', '.vitepress/dist', '.'])
+      // GNU tar on Windows treats the drive letter in an absolute path as a remote host.
+      const archivePath = relative(root, archive).split(sep).join('/')
+      run('tar', ['-czf', archivePath, '-C', '.vitepress/dist', '.'])
       const ssh = ['-o', 'ControlMaster=no', '-o', 'ClearAllForwardings=yes', host]
       // Refuse to replace an existing directory or regular file named current.
       run('ssh', [
@@ -82,7 +84,7 @@ try {
       run('scp', [
         '-o',
         'ClearAllForwardings=yes',
-        archive,
+        archivePath,
         `${host}:${remoteRelease}/${archiveName}`,
       ])
       run('ssh', [
