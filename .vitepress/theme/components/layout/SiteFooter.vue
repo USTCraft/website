@@ -44,10 +44,7 @@ const iconNames: Record<string, string> = {
       <!-- ICP备案 — 取消注释并填入备案号即可启用 -->
       <span id="declaration">
         <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">
-          苏ICP备2025196817号-2
-        </a>&nbsp;
-        <a href="https://beian.mps.gov.cn/#/query/webSearch?code=32130202081408" target="_blank" rel="noopener">
-          苏公网安备32130202081408号
+          豫ICP备2025158752号-1
         </a>
       </span>
     </div>
