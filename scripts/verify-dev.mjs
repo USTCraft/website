@@ -51,6 +51,9 @@ try {
   first = await createServer(root, options)
   await first.listen()
   assert((await first.transformRequest(loaderUrl)).code.includes('PixelHmrInitial'))
+  // A changed lockfile starts dependency scanning in the background. Let the
+  // initial request crawl finish before closing either short-lived server.
+  await first.waitForRequestsIdle()
   await first.close()
   first = undefined
 
@@ -81,6 +84,7 @@ try {
   await hotUpdate(second, join(root, '.vitepress/theme/utils/docs-nav.ts'))
   assert((await second.transformRequest(loaderUrl)).code.includes('PixelHmrUpdated'))
   console.log('Verified: collection dependency HMR')
+  await second.waitForRequestsIdle()
 } finally {
   if (existsSync(fixture)) unlinkSync(fixture)
   await first?.close()

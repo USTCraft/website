@@ -1,6 +1,19 @@
 ---
 layout: page
 hasHero: true
+friends:
+  - name: Minecraft 高校联盟
+    url: https://mualliance.cn/
+    logo: /avatar/links/mua.png
+    description: 连接各高校的 Minecraft 社区，分享活动与共建项目。
+  - name: 南京大学 Minecraft 协会
+    url: https://nmo.net.cn:25569
+    logo: https://www.mualliance.cn/wp-content/uploads/2023/01/b6b9c5d1b3f4e39978dd0d5e2949bb7953611c1b.jpg
+    description: 南京大学 Minecraft 玩家社团，了解协会与校园服务器。
+  - name: 金蛋互动
+    url: https://eg.gs.cn
+    logo: https://www.eggs.gold/icon.svg
+    description: 独立游戏团队，探索以擦除和绘制为核心的游戏玩法。
 ---
 
 
@@ -67,3 +80,7 @@ USTCraft 开设了一系列第二课堂品牌活动，旨在借助 Minecraft 创
   image="/background/general/aeronautics.jpg"
   :right="true"
 />
+
+## 友情链接
+
+<FriendLinks :links="$frontmatter.friends" />

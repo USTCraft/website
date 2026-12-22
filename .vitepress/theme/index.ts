@@ -32,6 +32,7 @@ import HomeHero from './components/layout/HomeHero.vue'
 import HomeIntro from './components/layout/HomeIntro.vue'
 import NewsCard from './components/content/NewsCard.vue'
 import LinkCard from './components/content/LinkCard.vue'
+import FriendLinks from './components/content/FriendLinks.vue'
 import PixelImage from './components/content/PixelImage.vue'
 import DocsSidebar from './components/content/DocsSidebar.vue'
 import PixelSearch from './components/content/PixelSearch.vue'
@@ -63,6 +64,7 @@ export default {
     app.component('HomeIntro', HomeIntro)
     app.component('NewsCard', NewsCard)
     app.component('LinkCard', LinkCard)
+    app.component('FriendLinks', FriendLinks)
     app.component('PixelImage', PixelImage)
     app.component('DocsSidebar', DocsSidebar)
     app.component('PixelSearch', PixelSearch)

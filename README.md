@@ -2,7 +2,7 @@
 
 本网站为 USTCraft 像素艺术小组（中国科学技术大学集成电路学院学生像素艺术研究小组）的门户网站。
 
-当前跟随 Pixel Eco **1.5.0** 稳定版（上游 `main`），官网内容与云服务器部署由 `website` 分支维护。
+当前跟随 Pixel Eco **1.5.1** 稳定版（上游 `main`），官网内容与云服务器部署由 `website` 分支维护。
 
 **对于模板的了解与贡献，请移步 [Pixel Eco](https://github.com/Lylighte/pixel-eco) 仓库。**
 
