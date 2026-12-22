@@ -1,6 +1,19 @@
 ---
 layout: page
 hasHero: true
+friends:
+  - name: USTCraft
+    url: https://ustcmc.com/
+    logo: https://ustcmc.com/logo.png
+    description: 中国科大像素艺术小组，探索 Minecraft 与各学科的交叉创作。
+  - name: Vue.js
+    url: https://cn.vuejs.org/
+    logo: https://cn.vuejs.org/logo.svg
+    description: 用组件构建交互界面的渐进式 JavaScript 框架。
+  - name: VitePress
+    url: https://vitepress.dev/zh/
+    logo: https://vitepress.dev/vitepress-logo-mini.svg
+    description: 用 Markdown 和 Vue 搭建文档站与静态网站。
 ---
 
 <HomeHero
@@ -41,3 +54,7 @@ hasHero: true
 <LinkCard :link="{ name: 'GitHub', url: 'https://github.com/Lylighte/pixel-eco', image: '/background/bgbtn.png', description: '浏览我们的开源项目，贡献代码。' }" />
 
 </div>
+
+## 友情链接
+
+<FriendLinks :links="$frontmatter.friends" />
