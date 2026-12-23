@@ -5,15 +5,15 @@ friends:
   - name: Minecraft 高校联盟
     url: https://mualliance.cn/
     logo: /avatar/links/mua.png
-    description: 连接各高校的 Minecraft 社区，分享活动与共建项目。
+    description: 联络，联合，联盟。
   - name: 南京大学 Minecraft 协会
     url: https://nmo.net.cn:25569
     logo: https://www.mualliance.cn/wp-content/uploads/2023/01/b6b9c5d1b3f4e39978dd0d5e2949bb7953611c1b.jpg
-    description: 南京大学 Minecraft 玩家社团，了解协会与校园服务器。
+    description: 了解协会与校园服务器。
   - name: 金蛋互动
     url: https://eg.gs.cn
     logo: https://www.eggs.gold/icon.svg
-    description: 独立游戏团队，探索以擦除和绘制为核心的游戏玩法。
+    description: 独立游戏团队。
 ---
 
 
@@ -59,25 +59,25 @@ USTCraft 开设了一系列第二课堂品牌活动，旨在借助 Minecraft 创
 
 ## 社区进展
 
-截至 2025 年底，服务器推进了 25 个主周目，以及不计其数的支线周目……
+截至 2026 年底，服务器推进了 28 个主周目，以及不计其数的支线周目……
 
 <HomeIntro
-  title="101 项目服务器"
-  description="主周目 27th，集生电玩法、小游戏、建筑复刻于一体的综合性服务器，旨在为玩家提供丰富多样的游戏体验。"
-  image="/background/101/2.jpg"
+  title="28th"
+  description="在 FreeTerraForged 的世界里，探索群山间低洼的河谷，更加开阔平坦的平原，以及数百米高的恶地峡谷崖壁。"
+  image="/background/general/28th-freeterraforged.jpg"
   :right="true"
+/>
+
+<HomeIntro
+  title="27th"
+  description="在 2025 年末社区转型、社团成立后，社区对服务器运行模式进行的新探索。"
+  image="/background/general/27th-wheat.jpg"
 />
 
 <HomeIntro
   title="神秘服务器"
   description="有趣的支线周目，探索各类奇妙的玩法，带来意想不到的惊喜和乐趣。"
   image="/background/mysterious/1.jpg"
-/>
-
-<HomeIntro
-  title="航空学"
-  description="主周目 26th，最新最热（划掉）的机械动力拓展包，带来全新的物理和工程体验。"
-  image="/background/general/aeronautics.jpg"
   :right="true"
 />
 
